@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="CyberLearn: free, open-source cybersecurity scenario practice.">
+  <title>CyberLearn — Cybersecurity practice</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./src/questions.js" defer></script>
+  <script src="./src/core.js" defer></script>
+  <script src="./src/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="./"><span class="brand-mark">C</span><span>CyberLearn <small>OPEN SOURCE</small></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard" aria-current="page">◫ <span>Dashboard</span></button>
+        <button class="nav-btn" data-view="practice">▤ <span>Practice lab</span></button>
+        <button class="nav-btn" data-view="review">↻ <span>Review queue</span></button>
+        <button class="nav-btn" data-view="history">▦ <span>Attempt history</span></button>
+      </nav>
+      <div class="sidebar-foot"><strong>Learn by doing.</strong><p>Scenario-based cybersecurity practice, free for everyone.</p><a href="https://github.com/zeerukk/CyberLearn" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><span class="eyebrow">CYBERSECURITY LEARNING PLATFORM</span><span class="chip">● Local-first · v0.1</span></header>
+      <main id="main" tabindex="-1">
+        <section id="dashboard-view" class="view">
+          <div class="heading"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h1>Make every answer count.</h1><p>Build your exam technique with realistic security scenarios and structured feedback.</p></div><button class="primary" data-go="practice">Start practising →</button></div>
+          <div class="stats">
+            <article class="stat"><span>Questions attempted</span><strong id="attempt-count">0</strong><small>All-time practice</small></article>
+            <article class="stat"><span>Average self-rating</span><strong id="average-score">—</strong><small>Across rated attempts</small></article>
+            <article class="stat"><span>Needs another look</span><strong id="review-count">0</strong><small>Items in review queue</small></article>
+          </div>
+          <div class="two-col">
+            <article class="panel"><div class="section-top"><div><span class="eyebrow">GET STARTED</span><h2>Choose a practice area</h2></div></div><div id="category-list" class="category-list"></div></article>
+            <article class="panel"><span class="eyebrow">ANSWER FRAMEWORK</span><h2>Explain, don't just name it.</h2><p>Use this four-step checklist when planning a response.</p><ol class="framework"><li><strong>Point</strong><span>Make a relevant security recommendation.</span></li><li><strong>Evidence</strong><span>Connect it to the scenario's assets and risks.</span></li><li><strong>Explain</strong><span>Describe how it reduces impact or likelihood.</span></li><li><strong>Limitations</strong><span>Discuss cost, usability or implementation constraints.</span></li></ol></article>
+          </div>
+        </section>
+        <section id="practice-view" class="view" hidden>
+          <div class="heading"><div><span class="eyebrow">PRACTICE LAB</span><h1>Work through a scenario.</h1><p>Write your own answer first, then compare it with the guidance.</p></div><div class="timer" aria-live="off"><span>TIME</span> <strong id="clock">00:00</strong> <button class="ghost small" id="timer-toggle">Start timer</button> <button class="ghost small" id="timer-reset">Reset</button></div></div>
+          <div class="practice-layout">
+            <article class="panel">
+              <div class="form-row"><label for="question-category">Practice area</label><select id="question-category"></select><label for="question-select">Question</label><select id="question-select"></select></div>
+              <div class="scenario" id="scenario"></div><div class="question-meta"><span id="question-kind" class="pill"></span><span id="question-marks" class="muted"></span></div><h2 id="question-title"></h2><p id="question-prompt"></p>
+              <label for="answer">Your answer</label><textarea id="answer" rows="9" placeholder="Explain your recommendation, apply it to the scenario, and discuss benefits and limitations."></textarea><div class="answer-actions"><button id="save-answer" class="primary">Save attempt</button><button id="show-guidance" class="ghost" aria-expanded="false" aria-controls="guidance">Show answer guidance</button></div>
+              <div id="guidance" class="feedback" hidden><h3>What a strong answer could include</h3><ul id="key-points"></ul><p class="muted">These are guidance points, not an automated examiner mark.</p></div>
+              <p role="status" id="practice-status" class="status"></p>
+            </article>
+            <aside class="panel checklist"><span class="eyebrow">SELF-ASSESSMENT</span><h2>Quality checklist</h2><label><input type="checkbox" class="check"> Clear, specific recommendation</label><label><input type="checkbox" class="check"> Applied to the organisation</label><label><input type="checkbox" class="check"> Security benefit explained</label><label><input type="checkbox" class="check"> Limitation or trade-off discussed</label><label for="self-score">Rate your answer (optional)</label><select id="self-score"><option value="">Not rated</option><option value="1">1 / 5 — Needs work</option><option value="2">2 / 5 — Developing</option><option value="3">3 / 5 — Reasonable</option><option value="4">4 / 5 — Strong</option><option value="5">5 / 5 — Excellent</option></select><label class="review-option"><input type="checkbox" id="flag-review"> Add to review queue</label><p class="muted">Ratings are your own reflections, not official marks.</p></aside>
+          </div>
+        </section>
+        <section id="review-view" class="view" hidden><div class="heading"><div><span class="eyebrow">REVIEW QUEUE</span><h1>Revisit weak spots.</h1><p>Return to questions you've flagged for another attempt.</p></div></div><div class="panel" id="review-list"></div></section>
+        <section id="history-view" class="view" hidden><div class="heading"><div><span class="eyebrow">YOUR PROGRESS</span><h1>Attempt history.</h1><p>Track practice over time. All entries are stored in this browser.</p></div><button id="export-progress" class="ghost">Export JSON ↓</button></div><div class="panel" id="history-list"></div><p class="muted">Privacy: answers stay on this device unless you export them. Clearing browser storage removes locally saved work.</p></section>
+      </main>
+      <footer class="footer">CyberLearn · Free and open source · Educational practice, not a formal qualification assessment</footer>
+    </div>
+  </div>
+</body>
+</html>

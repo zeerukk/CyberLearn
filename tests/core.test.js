@@ -1,0 +1,8 @@
+const test=require("node:test");const assert=require("node:assert/strict");const fs=require("node:fs");const vm=require("node:vm");const context={};vm.runInNewContext(fs.readFileSync("src/core.js","utf8"),context);const core=context.CyberLearnCore;
+const store=(initial)=>{let data=initial;return {getItem:()=>data,setItem:(_,value)=>{data=value;}};};
+test("handles invalid stored JSON safely",()=>{assert.equal(core.readAttempts(store("broken")).length,0);});
+test("normalises malformed attempts and scores",()=>{const input=[{id:"a",questionId:"x",answer:"hi",score:9,review:1},{questionId:"y",answer:"ok",score:3},null];const out=core.normaliseAttempts(input);assert.equal(out.length,2);assert.equal(out[0].score,null);assert.equal(out[0].review,true);assert.equal(out[1].score,3);});
+test("reads and writes attempts",()=>{const s=store(null);core.writeAttempts(s,[{id:"a",questionId:"q",answer:"sample",score:4,review:true,date:"today"}]);assert.equal(core.readAttempts(s)[0].answer,"sample");});
+test("computes stats with unique review questions",()=>{const a=[{questionId:"a",score:4,review:true},{questionId:"a",score:2,review:true},{questionId:"b",score:null,review:false}];const s=core.getStats(a);assert.equal(s.attempts,3);assert.equal(s.average,3);assert.equal(s.review,1);});
+test("formats elapsed time",()=>{assert.equal(core.elapsed(125),"02:05");assert.equal(core.elapsed(-10),"00:00");});
+test("returns categories once in first-seen order",()=>{assert.equal(Array.from(core.categories([{category:"A"},{category:"B"},{category:"A"}])).join(","),"A,B");});
